@@ -1,16 +1,28 @@
 from django.urls import path
 from .views import *
+from django.contrib.auth import views as auth_views
+
 
 urlpatterns = [
     path("", index, name="index"),
     
+    #Gestion Usuarios
+    path('login/', auth_views.LoginView.as_view(), name='login'),
+    path('logout/', auth_views.LogoutView.as_view(next_page='login'), name="logout"),
+    
+    #cambio de contraseña
+    path('password/change', auth_views.PasswordChangeView.as_view(), name="password_change"),
+    path('password/change/done', auth_views.PasswordChangeDoneView.as_view(), name="password_change_done"),
+    
+    path('registro/', registro, name="registro"),
     #libros
     path('libros/', lista_libros, name="lista_libros"),
     path('libros/nuevo/', crear_libro, name="crear_libro"),
     
     #Autores
     path('autores/', lista_autores, name="lista_autores"),
-    path('autores/nuevo/', crear_autor, name="crear_autores"),    
+    path('autores/nuevo/', crear_autor, name="crear_autores"),
+    path('autores/<int:id>/editar/', crear_autor, name="editar_autor"),
     
     #prestamos
     path('prestamos/', lista_prestamos, name="lista_prestamos"),

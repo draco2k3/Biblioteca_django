@@ -27,6 +27,12 @@ class Prestamo(models.Model):
     fecha_max = models.DateField()
     fecha_devolucion = models.DateField(blank=True, null=True)
     
+    class Meta:
+        permissions = (
+            ("Ver_prestamos", "Puede ver prestamos"),
+            ("gestionar_prestamos", "Puede gestionar prestamos"),
+        )
+    
     def __str__(self):
         return f"prestamo de {self.libro} a {self.usuario}"
     
